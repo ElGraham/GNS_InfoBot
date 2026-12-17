@@ -36,8 +36,8 @@
 
 const META = {
   appName: "GNS Info",
-  lastUpdated: "17 November 2026",
-  lastUpdatedISO: "2026-11-17",
+  lastUpdated: "17 December 2026",
+  lastUpdatedISO: "2026-12-17",
   academicYear: "2026/27",
   /* Suggestions button: opens an email to this address (the address is not shown on screen). */
   feedbackEmail: "eleanor.graham@northumbria.ac.uk",
@@ -69,22 +69,35 @@ const LINKS = {
   safezone: { t: "Safezone app", u: "https://safezoneapp.com/" },
   handbook: { t: "Handbook of Student Regulations", u: "https://www.northumbria.ac.uk/about-us/leadership-governance/vice-chancellors-office/legal-services-team/handbook-of-student-regulations/" },
   appeals: { t: "Academic Misconduct Appeals Policy", u: "https://northumbria-cdn.azureedge.net/-/media/university-policies/policy-master-versions/academic-misconduct-appeals-policy.pdf?modified=20241010123919" },
+  tcrform: { t: "Timetable change request (TCR) form", u: "https://customervoice.microsoft.com/Pages/ResponsePage.aspx?id=3c9X5zUfV0Svj3ycaxQ3493CTWrNbYhCkncWnKzQsP5UMDBaUVVDVUNLMVhQMllUQzRLOUdGNllFUi4u", staff: true },
+  shortext: { t: "Short extension reports (Power BI)", u: "https://app.powerbi.com/groups/me/apps/b812d057-68d0-4755-beb8-85e2444b989d/reports/9cd74ed4-3160-4e71-a63e-ac28e347c358/4542845ae13aa71d82b1?ctid=e757cfdd-1f35-4457-af8f-7c9c6b1437e3&experience=power-bi", staff: true },
   assessment: { t: "Assessment regulations and policies (University web page)", u: "https://www.northumbria.ac.uk/about-us/university-services/academic-registry/quality-and-teaching-excellence/assessment/guidance-for-students/" }
 };
 
 
 /* ---------------------------------------------------------------------------
-   USEFUL LINKS  –  shown under Contacts > Links and found by search. t = name, u = web address.
-   staff: true shows “staff login needed”. Add or remove lines freely.
+   USEFUL LINKS  –  shown on the Links tab and found by search.
+   g = group heading, t = name, d = short note (optional), u = web address.
+   staff: true shows “staff login needed”. Add, remove or reorder lines freely.
    --------------------------------------------------------------------------- */
 const USEFUL_LINKS = [
-  { t: "Module and Programme data", u: "https://glentham.campus.unn.ac.uk/Reports/browse/", staff: false },
-  { t: "GNS SharePoint", u: "https://livenorthumbriaac.sharepoint.com/sites/GeographyandNaturalSciences2/Shared%20Documents/Forms/AllItems.aspx?viewid=ec630e60%2Dc9f2%2D4d40%2D970c%2D96b713e44539&p=true&ga=1&LOF=1", staff: true },
-  { t: "People and Organisational SharePoint", u: "https://livenorthumbriaac.sharepoint.com/sites/people#recruit", staff: true },
-  { t: "CEF Hub", u: "https://livenorthumbriaac.sharepoint.com/sites/QualityEnhancementDevelopmentFramework", staff: true },
-  { t: "AI Hub", u: "https://livenorthumbriaac.sharepoint.com/sites/AIHub/SitePages/Home.aspx", staff: true },
-  { t: "TEL Central", u: "https://livenorthumbriaac.sharepoint.com/sites/TEL/", staff: true },
-  { t: "Student welfare: concerns and what to do next", u: "https://livenorthumbriaac.sharepoint.com/sites/slas/Pages/Student-welfare-concerns-and-what-to-do-next.aspx", staff: true }
+  { "g": "Timetables and extensions", "t": "Timetable page", "d": "Timetable information for staff", "u": "https://livenorthumbriaac.sharepoint.com/sites/slas/timetable/Pages/Timetables-Information-for-Staff.aspx", "staff": true},
+  { "g": "Timetables and extensions", "t": "Timetable change requests (TCR)", "d": "The request form", "u": "https://customervoice.microsoft.com/Pages/ResponsePage.aspx?id=3c9X5zUfV0Svj3ycaxQ3493CTWrNbYhCkncWnKzQsP5UMDBaUVVDVUNLMVhQMllUQzRLOUdGNllFUi4u", "staff": true},
+  { "g": "Timetables and extensions", "t": "Short extension reports", "d": "Power BI reports", "u": "https://app.powerbi.com/groups/me/apps/b812d057-68d0-4755-beb8-85e2444b989d/reports/9cd74ed4-3160-4e71-a63e-ac28e347c358/4542845ae13aa71d82b1?ctid=e757cfdd-1f35-4457-af8f-7c9c6b1437e3&experience=power-bi", "staff": true},
+  { "g": "Module and programme information", "t": "SQL reports – module and programme info", "d": "All reports", "u": "https://glentham.campus.unn.ac.uk/Reports/browse/", "staff": false},
+  { "g": "Module and programme information", "t": "Module information", "d": "For example the module descriptor", "u": "https://glentham.campus.unn.ac.uk/Reports/browse/Module%20Data", "staff": false},
+  { "g": "Module and programme information", "t": "Programme information", "d": "Including student numbers", "u": "https://glentham.campus.unn.ac.uk/Reports/browse/Course%20Data", "staff": false},
+  { "g": "School and University sites", "t": "GNS School SharePoint", "d": "", "u": "https://livenorthumbriaac.sharepoint.com/sites/GeographyandNaturalSciences2/Shared%20Documents/Forms/AllItems.aspx?viewid=ec630e60%2Dc9f2%2D4d40%2D970c%2D96b713e44539&p=true&ga=1&LOF=1", "staff": true},
+  { "g": "School and University sites", "t": "People and Organisational Culture (HR) SharePoint", "d": "", "u": "https://livenorthumbriaac.sharepoint.com/sites/people#recruit", "staff": true},
+  { "g": "School and University sites", "t": "Staff Dashboard", "d": "", "u": "https://livenorthumbriaac.sharepoint.com/sites/staff/Pages/Dashboard.aspx", "staff": true},
+  { "g": "School and University sites", "t": "University data dashboard hub", "d": "Strategic information", "u": "https://livenorthumbriaac.sharepoint.com/sites/spp/SitePages/Dashboard-Hub.aspx", "staff": true},
+  { "g": "School and University sites", "t": "CEF Hub", "d": "", "u": "https://livenorthumbriaac.sharepoint.com/sites/QualityEnhancementDevelopmentFramework", "staff": true},
+  { "g": "School and University sites", "t": "AI Hub", "d": "", "u": "https://livenorthumbriaac.sharepoint.com/sites/AIHub/SitePages/Home.aspx", "staff": true},
+  { "g": "School and University sites", "t": "TEL Central", "d": "", "u": "https://livenorthumbriaac.sharepoint.com/sites/TEL/", "staff": true},
+  { "g": "Help and student support", "t": "Service Now (tickets)", "d": "", "u": "https://northumbria.service-now.com/now/nav/ui/classic/params/target/%24sp%3Fid%3Dplatform_home", "staff": true},
+  { "g": "Help and student support", "t": "Student Portal", "d": "Help and support", "u": "https://myportal.northumbria.ac.uk/Help-and-support", "staff": false},
+  { "g": "Help and student support", "t": "University Library", "d": "", "u": "https://library.northumbria.ac.uk/home", "staff": false},
+  { "g": "Help and student support", "t": "Student welfare: concerns and what to do next", "d": "", "u": "https://livenorthumbriaac.sharepoint.com/sites/slas/Pages/Student-welfare-concerns-and-what-to-do-next.aspx", "staff": true}
 ];
 
 /* The documents this app is built from. “short” appears next to each answer. */
@@ -99,7 +112,8 @@ const SOURCES = {
   MODULES: { short: "Module tutors list, Oct 2026", name: "Module tutors, internal moderators and lead technicians (master spreadsheet, 2026/27 columns)", date: "Master list and forensic update both saved 8 October 2026", file: "ModuleTutorsList_2026.xlsx and Forensic_Module_Tutorship_2026-27.xlsx", note: "Forensic modules use the forensic team’s 2026/27 planning sheet. Six colleagues in it appear by first name only because no surname is given, and some moderators were read from initials. Where a Semester 1 option module also appears in the option module data (see that source), the module tutor recorded there is used. A working spreadsheet. Only the 2026/27 columns of the “Modules and subjects” sheet are used. Earlier years, free-text comments (apart from a few factual notes), workload and buy-out information and the other sheets are not shown. “Not listed yet” means the spreadsheet has no name for 2026/27." },
   PROGS: { short: "Programme codes lookup, Nov 2026", name: "Programme Codes Lookup (student records: programme families, routes and titles)", date: "File saved 17 November 2026", file: "Programme_Codes_Lookup.xlsx", note: "Official titles here are built from the award and the route name. The wording exactly as recorded is shown on each programme. Only taught programmes of the School are used; PhD and MPhil rows are left out." },
   SEOPT: { short: "Option module data, Nov 2026", name: "Science and Environment option module data (recorded module tutors, credits and programme routes)", date: "File saved 17 November 2026", file: "SE_Option_Module_Data.xlsx", note: "Covers option modules only, and for 2026/27 only Semester 1 modules. Student numbers in the file are not shown." },
-  LINKS: { short: "Useful links, added Nov 2026", name: "Useful links supplied for the School", date: "17 November 2026", file: "(web addresses supplied by the app’s maintainer)", note: "These links open University sites. Most need a University login, and some may only work on the University network." },
+  LINKS: { short: "Useful links, Dec 2026", name: "Useful links list for the School (GNS_Links_Dec2026.docx, with four links supplied in November 2026)", date: "December 2026", file: "GNS_Links_Dec2026.docx", note: "Most of these open University sites and need a University login. The link to this app itself in the document is not shown inside the app." },
+  SCH: { short: "School guidance, Dec 2026", name: "School guidance supplied when this app was updated", date: "December 2026", file: "(instruction from the Head of Subject)", note: "" },
   TTBL: { short: "Timetables Teams post, 17 Nov 2026", name: "Semester 2 Draft Timetables – Review Window Open and Teams Reporting (Teams post by Laura Sim, Geography and Natural Sciences Timetables channel)", date: "17 November 2026 (posted 10:19)", file: "(Teams activity page pasted into the project)", note: "Follows an email from Stacy Harris, Timetabling Systems Manager, to Associate Heads of School." },
   WLOAD: { short: "Workload planning posts, 13 and 16 Nov 2026", name: "Academic Workload Planning channel posts about the new Power BI report", date: "13 and 16 November 2026", file: "(Teams activity page pasted into the project)", note: "" },
   GLOSS:  { short: "Glossary of Key Terms, June 2018", name: "Glossary of Key Terms – Academic Regulations for Taught Awards (GD.033-v001)", date: "June 2018", file: "Glossary_of_Key_Terms_-_Academic_Regulations_for_Taught_Awards.pdf", note: "An older document. Some section numbers have changed since (for example, academic misconduct is now section 1.10 of the regulations)." }
@@ -343,7 +357,7 @@ const TASKS = [
   { id: "tech-support", g: "Teaching", title: "Technical support for teaching", ask: "New support (for example a new module): Technical Manager Paul Broom. Existing modules: the Level 6 technician for your area (Chemistry and Forensic Science: Suzanne Lonsdale; GNS research: Callum Crawford; Biosciences: Sam Wood).", people: ["paul-broom", "suzanne-lonsdale", "callum-crawford", "sam-wood"], links: [], kw: "technician labs practical pep", src: "WHO", d: ["For Chemistry, Forensic Sciences and Biosciences, practical PEPs are usually prepared by the technical staff member supporting the session, with input from the academic. They must be signed off by Danny Arends (Associate Head, Education) before the practical takes place."] },
   { id: "module-changes", g: "Teaching", title: "Changing a module or programme", ask: "Talk to the programme leader(s), then get agreement from Danny Arends and the Heads of Subject. November is a key window each year. Use the Approvals and Revisions Portal.", people: ["danny-arends", "ali-ryan", "michael-rogerson", "eleanor-graham"], links: ["arforms"], kw: "change request modification module programme scrutiny", src: "WHO", d: ["Changes need to be approved in advance so they fit the right scrutiny window. The School expects to submit several change requests each cycle."] },
   { id: "programme-leaders", g: "Teaching", title: "Finding a programme leader", ask: "Use the Programmes tab in this app, or the “Programme Leaders (26-27)” spreadsheet.", people: [], links: ["leadersXlsx"], kw: "programme leader course", src: "WHO", open: "view:who:programmes", d: [] },
-  { id: "timetable", g: "Teaching", title: "Changing the timetable", ask: "Use the “Timetable Change Request” form in the TCR channel on the GNS timetables Teams site. Email, informal Teams messages and channel posts can’t be accepted. For same-day changes (or up to 11:00 the next day), for example because of staff illness, use the High-Priority form on Self Service.", people: ["laura-sim", "stacy-harris"], links: ["teams", "priority"], kw: "tcr timetable room clash postponement cancellation sick illness semester 2 draft", src: "TTBL", open: "guide:sem2-timetables", d: ["The timetabling team will assume your reason is fine, and will only question requests that aren’t for an appropriate reason: staff illness, emergencies, room changes or clashes.", "Semester 2 draft timetables: check yours and send changes by Friday 27 November 2026 (close of play). Later requests will be tried but can’t be guaranteed before the final timetables go to students on Wednesday 16 December 2026.", "Staffing more than one activity on a module? Send one request per module, put “see file” in the Activity Name box and fill in the spreadsheet from the timetabling post (example on rows 2 to 4). Or give all the details in the Additional Info box."] },
+  { id: "timetable", g: "Teaching", title: "Changing the timetable", ask: "Use the “Timetable Change Request” form in the TCR channel on the GNS timetables Teams site. Email, informal Teams messages and channel posts can’t be accepted. For same-day changes (or up to 11:00 the next day), for example because of staff illness, use the High-Priority form on Self Service.", people: ["laura-sim", "stacy-harris"], links: ["tcrform", "teams", "priority"], kw: "tcr timetable room clash postponement cancellation sick illness semester 2 draft", src: "TTBL", open: "guide:sem2-timetables", d: ["The timetabling team will assume your reason is fine, and will only question requests that aren’t for an appropriate reason: staff illness, emergencies, room changes or clashes.", "Semester 2 draft timetables: check yours and send changes by Friday 27 November 2026 (close of play). Later requests will be tried but can’t be guaranteed before the final timetables go to students on Wednesday 16 December 2026.", "Staffing more than one activity on a module? Send one request per module, put “see file” in the Activity Name box and fill in the spreadsheet from the timetabling post (example on rows 2 to 4). Or give all the details in the Additional Info box."] },
   { id: "fhea", g: "Teaching", title: "FHEA applications", ask: "The NUPRS leads: Dr Seb Breitenbach (Geography) or Dr Helen Hooper (Applied Sciences).", people: ["sebastian-breitenbach", "helen-hooper"], links: [], kw: "fellowship hea nuprs", src: "WHO", d: [] },
   { id: "al-demo", g: "Teaching", title: "Associate lecturers and demonstrators", ask: "An open call goes out about a month before each semester. The PGR leads (Antony Antoniou and John Clayton) coordinate. Requests during a semester go to Danny Arends. Budget is very limited.", people: ["antony-antoniou", "john-clayton", "danny-arends"], links: [], kw: "al demonstrator teaching assistant hire", src: "WHO", d: ["The open call is sent by the Heads of Subject."] },
   { id: "fieldtrips", g: "Teaching", title: "Student field study visits", ask: "Fieldtrip Coordinator Andy Suggitt is the first contact. Every fieldtrip needs a signed risk assessment and a field study visit form. Mike Rogerson approves all teaching fieldwork risk assessments.", people: ["andy-suggitt-fieldtrip", "michael-rogerson"], links: [], kw: "fieldwork field trip risk assessment residential", src: "WHO", d: ["See also “Travel and risk assessment” below."] },
@@ -351,6 +365,7 @@ const TASKS = [
   { id: "fieldtrip-expenses", g: "Teaching", title: "Expenses for student fieldtrips", ask: "Claim actual, reasonable costs with receipts on the Expenses tab on NUPF. Don’t claim a per diem. The fieldtrip lead can give you the budget codes.", people: [], links: [], kw: "expenses claim receipts per diem", src: "WHO", d: [] },
   { id: "module-risk", g: "Teaching", title: "Module-level risk assessments", ask: "If your module needs one, contact the Ethics leads (Rachel Ranson and Joanna Allan) and apply through the Ethics Portal.", people: ["rachel-ranson", "joanna-allan"], links: ["ethics"], kw: "risk assessment module", src: "WHO", d: [] },
   { id: "marks-entry-help", g: "Teaching", title: "Marks entry problems", ask: "SITS Helpdesk (rg.srs@northumbria.ac.uk) for student record queries. CFM Team (rg.cfm@northumbria.ac.uk) if a module availability record is missing.", people: ["sits-helpdesk", "cfm-team"], links: [], kw: "marks entry sits smr mav evision client server grades", src: "MARKS", open: "guide:marks-entry", d: ["See the guide “Entering marks” for the order of steps."] },
+  { id: "student-pec-se", g: "Teaching", title: "A student asks about a PEC or a short extension", ask: "Send them to their Programme Leader. All student queries about PECs (personal extenuating circumstances) or SEs (short extensions) go to the Programme Leader.", people: [], links: ["shortext"], kw: "pec se short extension extenuating circumstances student query deferral late extension", src: "SCH", open: "guide:pecs", d: ["The Short extension reports (Power BI) are linked on the Links tab."] },
   { id: "regs-questions", g: "Teaching", title: "Questions about regulations or academic policy", ask: "The Faculty Registrar, Muriel Campion.", people: ["muriel-campion"], links: ["assessment"], kw: "regulations policy arta registrar", src: "WHO", d: [] },
 
   /* Workloads and line management */
@@ -394,6 +409,7 @@ const FAQS = [
   { q: "Who do I contact about marks entry?", a: "The SITS Helpdesk (rg.srs@northumbria.ac.uk) for student record queries, or the CFM Team (rg.cfm@northumbria.ac.uk) if a module availability record is missing.", src: "MARKS", go: [{ label: "Entering marks", open: "guide:marks-entry" }] },
   { q: "Is there support for my own wellbeing?", a: "Yes. The Employee Assistance Programme is open to all colleagues 24 hours a day and doesn’t need a referral from your line manager.", src: "WHO", go: [{ label: "Employee Assistance Programme", open: "task:eap" }] },
   { q: "How do I ask for a change to the Semester 2 timetable?", a: "Check the draft in MyTimetable or TermTime, then use the “Timetable Change Request” form in the TCR channel on Teams by Friday 27 November 2026 (close of play). Email and informal messages can’t be accepted. The final timetables are published to students on Wednesday 16 December 2026.", src: "TTBL", go: [{ label: "Semester 2 timetables guide", open: "guide:sem2-timetables" }, { label: "Changing the timetable", open: "task:timetable" }] },
+  { q: "A student asks me about a PEC or a short extension. What do I say?", a: "Send them to their Programme Leader. All student queries about PECs and short extensions (SEs) go to the Programme Leader.", src: "SCH", go: [{ label: "Student PEC and SE queries", open: "task:student-pec-se" }, { label: "Extenuating circumstances guide", open: "guide:pecs" }] },
   { q: "When can I change a module or programme?", a: "Changes need to be agreed in advance with the programme leader(s), the Associate Head (Education) and the Heads of Subject. November is a key window each year.", src: "WHO", go: [{ label: "Changing a module or programme", open: "task:module-changes" }] }
 ];
 
@@ -492,7 +508,8 @@ const GUIDES = [
 <p>Related: <a href="#" data-open="guide:marks-entry">Entering marks</a> · <a href="#" data-open="guide:pecs">Extenuating circumstances</a></p>
 ` },
 
-  { id: "pecs", title: "Extenuating circumstances and adjustments", blurb: "PECs, TECs and assessment adjustments", srcs: ["REGS", "GLOSS"], kw: "pec tec personal technical extenuating circumstances deferral deferred late penalty word limit equality act adjustment sap", html: `
+  { id: "pecs", title: "Extenuating circumstances and adjustments", blurb: "PECs, TECs and assessment adjustments", srcs: ["REGS", "GLOSS", "SCH"], kw: "pec tec personal technical extenuating circumstances deferral deferred late penalty word limit equality act adjustment sap", html: `
+<div class="warn"><b>Student queries about PECs or short extensions (SEs) go to the student’s Programme Leader.</b></div>
 <p class="lead">From the 2026/27 regulations (sections 1.12 to 1.14).</p>
 <h3>Personal extenuating circumstances (PECs)</h3>
 <p>Students must tell the PAB about serious circumstances that may have affected their performance. Once a claim is approved, the PAB can apply these outcomes:</p>
@@ -618,6 +635,7 @@ const TERMS = [
   { t: "NUPF", full: "", d: "The portal used for probation paperwork, logging staff absence and claiming expenses. The documents don’t spell the name out.", src: "WHO" },
   { t: "PDA", full: "Performance and Development Appraisal", d: "Your annual appraisal conversation with your line manager.", src: "WHO" },
   { t: "EAP", full: "Employee Assistance Programme", d: "Confidential support for all colleagues, 24 hours a day.", src: "WHO" },
+  { t: "SE", full: "Short extension", d: "Student queries about PECs or SEs go to the Programme Leader. Short extension reports are linked on the Links tab.", src: "SCH" },
   { t: "TCR", full: "Timetable change request", d: "Use the “Timetable Change Request” form in the TCR channel on Teams. Email and informal messages can’t be accepted.", src: "TTBL" },
   { t: "TermTime", full: "", d: "A system where you can view programme and module timetables. You can also use MyTimetable. Both are linked from the Teaching Timetables intranet page.", src: "TTBL" },
   { t: "MyTimetable", full: "", d: "A way to view timetables, including different timetables. See the Timetabling Guides on the Teaching Timetables intranet page.", src: "TTBL" },
@@ -1219,6 +1237,8 @@ tbody th{background:var(--surface);font-weight:600}
 .contactrow a{font-weight:700}
 .linkbtn{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:3rem;padding:.5rem .9rem;border:2px solid var(--accent);border-radius:12px;margin:.4rem 0;text-decoration:none;font-weight:700}
 .linkbtn small{font-weight:400;color:var(--muted)}
+.linkbtn .lt{display:flex;flex-direction:column;min-width:0}
+.linkbtn .ld{display:block;font-size:.82rem}
 .setrow{margin:1rem 0}
 .setrow h3{font-size:1rem;margin-bottom:.4rem;color:var(--accent)}
 
@@ -1309,7 +1329,7 @@ footer.foot .btn{margin-top:.5rem}
     <footer class="foot">
       <p id="foot-updated"></p>
       <p id="foot-disclaimer"></p>
-      <button class="btn small" data-act="feedback">Suggest an improvement</button>
+      <button class="btn small" data-act="feedback">Suggest an improvement</button> <button class="btn small" data-view="about">About this app and its sources</button>
     </footer>
   </div>
 </main>
@@ -1323,7 +1343,7 @@ footer.foot .btn{margin-top:.5rem}
     <li><button data-view="who"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 3-6 6.5-6s6.5 2.400 6.500 6"/><circle cx="17.500" cy="9" r="2.500"/><path d="M17 14c2.700 0 4.500 1.800 4.500 4.500"/></svg><span>Contacts</span></button></li>
     <li><button data-view="modules"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.500" height="7.500" rx="1.500"/><rect x="13.500" y="3" width="7.500" height="7.500" rx="1.500"/><rect x="3" y="13.500" width="7.500" height="7.500" rx="1.500"/><path d="M13.500 15h7.500M13.500 19.500h7.500"/></svg><span>Modules</span></button></li>
     <li><button data-view="guides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4z"/><path d="M20 4h-6a3 3 0 00-3 3v13a2 2 0 012-2h7z"/></svg><span>Guides</span></button></li>
-    <li><button data-view="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.1"/></svg><span>About</span></button></li>
+    <li><button data-view="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.500 4.500 0 006.400 0l3-3a4.500 4.500 0 00-6.400-6.400l-1 1"/><path d="M14 10a4.500 4.500 0 00-6.400 0l-3 3a4.500 4.500 0 006.400 6.400l1-1"/></svg><span>Links</span></button></li>
   </ul>
 </nav>
 
@@ -1583,7 +1603,7 @@ const PHOTOS = {"katy-jenkins":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHCAkIBgoJCAkM
   GUIDES.forEach(function (G) { addIdx('guide', G.id, G.title, G.blurb + ' ' + strip(G.html), G.kw, 1); });
   PEOPLE.forEach(function (p) { addIdx('person', p.id, p.name + ' ' + (p.aka || ''), p.roles.map(function (r) { return r.r; }).join(' ') + ' ' + (p.resp || []).join(' '), (p.aka || '') + ' ' + (p.office || ''), 1); });
   PROGRAMMES.forEach(function (pr, i) { addIdx('programme', String(i), pr.name, pr.leaders.map(function (l) { return (P[l.id] ? P[l.id].name : '') + ' ' + (l.note || ''); }).join(' '), 'programme leader course degree', 1); });
-  USEFUL_LINKS.forEach(function (L, i) { addIdx('link', String(i), L.t, 'link website web page sharepoint hub', 'link website sharepoint hub', 1); });
+  USEFUL_LINKS.forEach(function (L, i) { addIdx('link', String(i), L.t, L.g + ' ' + (L.d || '') + ' link website web page', 'link website sharepoint hub useful links', 1); });
   PROGRAMME_ROUTES.forEach(function (r, i) { addIdx('route', r.code, r.title + ' ' + r.code, r.fams.map(function (f) { return f.f + ' ' + f.t; }).join(' ') + ' ' + leadersForRoute(r.code).map(function (l) { return P[l.id] ? P[l.id].name : ''; }).join(' '), 'programme title code route family degree', 1); });
   MODS.forEach(function (m, i) { addIdx('module', String(i), m.c + ' ' + m.t, m.nall + ' module tutor internal moderator lead technician', 'module mt im tutor moderator technician', 0); });
   TERMS.forEach(function (t, i) { addIdx('term', String(i), t.t + ' ' + t.full, t.d, 'acronym meaning stands for', 1); });
@@ -1608,7 +1628,8 @@ const PHOTOS = {"katy-jenkins":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHCAkIBgoJCAkM
         var st = stem(toks[i]), alts = [toks[i]].concat(st !== toks[i] && st.length >= 3 ? [st] : [], SYN[toks[i]] || [], SYN[st] || []), best = 0;
         for (var j = 0; j < alts.length; j++) {
           var a = alts[j], short = a.length <= 2;
-          if (wordStart(it.nt, a)) best = Math.max(best, 7);
+          if (it.nt === a || it.nt.indexOf(a + ' ') === 0) best = Math.max(best, 12);
+          else if (wordStart(it.nt, a)) best = Math.max(best, 7);
           else if (!short && it.nt.indexOf(a) >= 0) best = Math.max(best, 4);
           else if (wordStart(it.nk, a)) best = Math.max(best, 3);
           else if (wordStart(it.nb, a)) best = Math.max(best, 2);
@@ -1671,6 +1692,7 @@ const PHOTOS = {"katy-jenkins":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHCAkIBgoJCAkM
     if (ttd && ttd.end >= TODAY) worth.push('<div class="card hl"><b>Semester 2 draft timetables: check yours</b><p>Send any change requests by ' + esc(fDay(ttd.start)) + ' (close of play), using the Timetable Change Request form in the TCR channel on Teams.</p><button class="btn small" data-open="guide:sem2-timetables">What to do</button> ' + srcLine('TTBL') + '</div>');
     worth.push('<div class="card hl"><b>Degree algorithm under review</b><p>For students entering in September 2027, the University is reviewing the degree algorithm.</p>' + srcLine('REGS') + '</div>');
     worth.push('<div class="card hl"><b>2026/27 regulations are in force</b><p>The only key change in the log is to the language of instruction (section 1.17).</p><button class="btn small" data-open="guide:regs-new">See what changed</button> ' + srcLine('REGS') + '</div>');
+    worth.push('<div class="card hl"><b>Student queries about PECs or short extensions</b><p>Send them to the student’s Programme Leader.</p><button class="btn small" data-open="task:student-pec-se">More</button> ' + srcLine('SCH') + '</div>');
     if (TODAY.getMonth() === 9 || TODAY.getMonth() === 10) worth.push('<div class="card hl"><b>November is the key window for module and programme changes</b><p>Agree changes with the programme leader(s), then the Associate Head (Education) and Heads of Subject.</p><button class="btn small" data-open="task:module-changes">How to do it</button> ' + srcLine('WHO') + '</div>');
     h += '<section class="sect"><h3>Worth knowing</h3>' + worth.join('') + '</section>';
     return h;
@@ -1699,7 +1721,7 @@ const PHOTOS = {"katy-jenkins":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHCAkIBgoJCAkM
 
   function viewWho() {
     var h = '<h2 id="vt" tabindex="-1">Who to ask</h2>';
-    h += '<div class="chips" role="group" aria-label="Choose a list">' + [['tasks', 'By task'], ['people', 'People'], ['programmes', 'Programmes'], ['codes', 'Titles'], ['links', 'Links']].map(function (t) { return '<button class="chip" data-who="' + t[0] + '" aria-pressed="' + (state.who === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
+    h += '<div class="chips" role="group" aria-label="Choose a list">' + [['tasks', 'By task'], ['people', 'People'], ['programmes', 'Programmes'], ['codes', 'Titles']].map(function (t) { return '<button class="chip" data-who="' + t[0] + '" aria-pressed="' + (state.who === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>';
     if (state.who === 'tasks') {
       var groups = []; TASKS.forEach(function (t) { if (groups.indexOf(t.g) < 0) groups.push(t.g); });
       groups.forEach(function (g) {
@@ -1710,8 +1732,6 @@ const PHOTOS = {"katy-jenkins":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHCAkIBgoJCAkM
       h += '<label for="pf" class="sr">Filter people by name or role</label><input id="pf" class="f" type="search" placeholder="Filter by name or role…" autocomplete="off" value="' + esc(state.pf || '') + '">';
       h += '<div class="chips" role="group" aria-label="Filter by group">' + ['All'].concat(GROUPS).map(function (g) { return '<button class="chip" data-pg="' + esc(g) + '" aria-pressed="' + (state.pgroup === g) + '">' + esc(g) + '</button>'; }).join('') + '</div>';
       h += '<div id="plist">' + peopleList() + '</div>';
-    } else if (state.who === 'links') {
-      h += '<p class="small">University sites that open in a new tab. Most need your University login.</p>' + linkList() + srcLine('LINKS');
     } else if (state.who === 'codes') {
       h += '<p class="small">Official programme titles and codes from the student records lookup. Tap one for details.</p><label for="rf" class="sr">Filter programme titles and codes</label><input id="rf" class="f" type="search" placeholder="Title or code (e.g. forensic, GEY1)" autocomplete="off" autocapitalize="none" value="' + esc(state.rf || '') + '"><div id="rlist">' + routeList() + '</div>' + srcLine('PROGS');
     } else {
@@ -1769,8 +1789,13 @@ const PHOTOS = {"katy-jenkins":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHCAkIBgoJCAkM
     return h;
   }
 
-  function linkBtn(L) { return '<a class="linkbtn" href="' + esc(L.u) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(L.t) + '</span><small>' + (L.staff ? 'staff login needed' : 'opens in a new tab') + '</small></a>'; }
-  function linkList() { return USEFUL_LINKS.map(linkBtn).join(''); }
+  function linkBtn(L) { return '<a class="linkbtn" href="' + esc(L.u) + '" target="_blank" rel="noopener noreferrer"><span class="lt"><span>' + esc(L.t) + '</span>' + (L.d ? '<small class="ld">' + esc(L.d) + '</small>' : '') + '</span><small>' + (L.staff ? 'staff login needed' : 'opens in a new tab') + '</small></a>'; }
+  function viewLinks() {
+    var h = '<h2 id="vt" tabindex="-1">Useful links</h2><p class="small">University sites and reports. They open in a new tab, and most need your University login.</p>', groups = [];
+    USEFUL_LINKS.forEach(function (L) { if (groups.indexOf(L.g) < 0) groups.push(L.g); });
+    groups.forEach(function (g) { h += '<section class="sect"><h3>' + esc(g) + '</h3>' + USEFUL_LINKS.filter(function (L) { return L.g === g; }).map(linkBtn).join('') + '</section>'; });
+    return h + srcLine('LINKS');
+  }
   function routeList() {
     var f = norm(state.rf || ''), groups = [];
     var list = PROGRAMME_ROUTES.filter(function (r) {
@@ -1852,7 +1877,7 @@ const PHOTOS = {"katy-jenkins":"/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHCAkIBgoJCAkM
   function render(focus) {
     var q = state.q.trim();
     var v = $('#view');
-    v.innerHTML = q ? viewSearch(q) : ({ home: viewHome, dates: viewDates, who: viewWho, modules: viewModules, guides: viewGuides, about: viewAbout }[state.view] || viewHome)();
+    v.innerHTML = q ? viewSearch(q) : ({ home: viewHome, dates: viewDates, who: viewWho, modules: viewModules, guides: viewGuides, links: viewLinks, about: viewAbout }[state.view] || viewHome)();
     $$('nav.tabs button').forEach(function (b) { if (!q && b.getAttribute('data-view') === state.view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     $('#qclear').hidden = !state.q;
     if (q) $('#live').textContent = search(q).length + ' results';
